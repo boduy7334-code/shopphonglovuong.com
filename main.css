@@ -1,0 +1,108 @@
+/* Thiết lập chung */
+:root {
+    --primary-color: #ff4757;
+    --dark-color: #2f3542;
+    --light-color: #ffffff;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    background-color: var(--light-color);
+    position: fixed; /* Cố định header */
+    top: 0;
+    width: 90%; /* Bù trừ cho padding 5% mỗi bên */
+    z-index: 1000;
+    transition: all 0.4s ease; /* Hiệu ứng mượt mà khi đổi trạng thái */
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+/* Hiệu ứng khi cuộn chuột (sẽ dùng JS để thêm class này) */
+header.sticky {
+    padding: 10px 5%;
+    background-color: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* Menu điều hướng */
+.nav-menu {
+    list-style: none;
+    display: flex;
+    margin: 0;
+}
+
+.nav-menu li {
+    margin: 0 20px;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--dark-color);
+    font-weight: 600;
+    position: relative;
+}
+
+/* Hiệu ứng gạch chân khi di chuột */
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -5px;
+    left: 0;
+    background-color: var(--primary-color);
+    transition: 0.3s;
+}
+
+.nav-menu a:hover::after {
+    width: 100%;
+}
+
+/* Icon giỏ hàng */
+.cart-box {
+    font-size: 1.2rem;
+    cursor: pointer;
+    position: relative;
+}
+
+.cart-count {
+    background: var(--primary-color);
+    color: white;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 50%;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+}
+2. Phần JavaScript (Tương tác)
+Phần này xử lý hai việc:
+
+Thay đổi kích thước Header khi bạn cuộn trang (Sticky Effect).
+
+Xử lý logic cơ bản khi nhấn "Thêm vào giỏ hàng".
+
+JavaScript
+// 1. Hiệu ứng Sticky Header khi cuộn trang
+window.addEventListener("scroll", function() {
+    const header = document.querySelector("header");
+    // Nếu cuộn xuống quá 50px, thêm class 'sticky'
+    header.classList.toggle("sticky", window.scrollY > 50);
+});
+
+// 2. Logic thêm sản phẩm vào giỏ hàng
+let count = 0;
+const cartButtons = document.querySelectorAll(".buy-btn");
+const cartDisplay = document.querySelector(".cart-count");
+
+cartButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        count++;
+        cartDisplay.innerText = count;
+        
+        // Hiệu ứng thông báo nhỏ
+        alert("Đã thêm sản phẩm vào giỏ hàng thành công!");
+    });
+});
